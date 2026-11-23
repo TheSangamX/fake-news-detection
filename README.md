@@ -1,33 +1,20 @@
 # 📰 Fake News Detection System
 
-A sophisticated machine learning-powered web application built with Streamlit that can detect fake news articles using multiple ML algorithms.
+A Streamlit app that trains four classifiers on news text (TF-IDF features) and shows each model's verdict plus a consensus, with confidence scores.
 
 ![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)
 ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![Scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?style=for-the-badge&logo=scikit-learn&logoColor=white)
 ![Plotly](https://img.shields.io/badge/Plotly-239120?style=for-the-badge&logo=plotly&logoColor=white)
 
-## 🚀 Live Demo
-
-**[Try the App Live on Streamlit Cloud](https://your-app-name.streamlit.app)** *(Update this link after deployment)*
-
 ## ✨ Features
 
 - 🤖 **4 ML Models**: Logistic Regression, Decision Tree, Gradient Boosting, Random Forest
-- 📊 **Interactive Dashboard**: Beautiful visualizations with Plotly
+- 📊 **Interactive charts** with Plotly
 - 🎯 **Consensus Prediction**: Combines predictions from all models
 - 📈 **Confidence Scores**: Shows model confidence levels
-- 💾 **Model Persistence**: Saves trained models for faster loading
-- 🎨 **Professional UI**: Custom CSS styling with responsive design
-- 📱 **Mobile Friendly**: Works on all device sizes
-
-## 🖼️ Screenshots
-
-### Main Interface
-![Main Interface](https://via.placeholder.com/800x400?text=Add+Screenshot+Here)
-
-### Prediction Results
-![Prediction Results](https://via.placeholder.com/800x400?text=Add+Screenshot+Here)
+- 💾 **Cached training**: models are trained once per server start (`st.cache_resource`)
+- 🎨 **Custom styling** with CSS
 
 ## 🛠️ Installation & Setup
 
@@ -39,7 +26,7 @@ A sophisticated machine learning-powered web application built with Streamlit th
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/yourusername/fake-news-detection.git
+   git clone https://github.com/TheSangamX/fake-news-detection.git
    cd fake-news-detection
    ```
 
@@ -61,7 +48,7 @@ A sophisticated machine learning-powered web application built with Streamlit th
 
 4. **Run the application**
    ```bash
-   streamlit run app.py
+   streamlit run streamlit_app.py
    ```
 
 5. **Open your browser** to `http://localhost:8501`
@@ -76,45 +63,17 @@ python quick_fix.py
 
 ## 🌐 Deployment
 
-### Deploy to Streamlit Cloud (Recommended)
+The app runs on [Streamlit Community Cloud](https://share.streamlit.io):
 
-1. **Fork this repository** to your GitHub account
-
-2. **Go to [share.streamlit.io](https://share.streamlit.io)**
-
-3. **Click "New app"**
-
-4. **Connect your GitHub repository**
-   - Repository: `yourusername/fake-news-detection`
-   - Branch: `main`
-   - Main file path: `app.py`
-
-5. **Click "Deploy"**
-
-6. **Your app will be live** at `https://your-app-name.streamlit.app`
-
-### Alternative Deployment Options
-
-#### Heroku
-```bash
-# Install Heroku CLI, then:
-heroku create your-app-name
-git push heroku main
-```
-
-#### Docker
-```bash
-docker build -t fake-news-detection .
-docker run -p 8501:8501 fake-news-detection
-```
+1. Fork this repository.
+2. On share.streamlit.io, click **New app** and pick your fork.
+3. Set the main file path to `streamlit_app.py` and deploy.
 
 ## 📊 Dataset
 
-The application uses two datasets:
-- **Fake.csv**: ~23,490 fake news articles
-- **True.csv**: ~21,418 real news articles
-
-**Sources**: The datasets contain news articles from various sources, preprocessed and labeled for machine learning training.
+Two CSV files from the public fake and real news dataset:
+- **Fake.csv**: 23,481 fake news articles
+- **True.csv**: 21,417 real news articles
 
 ## 🧠 Machine Learning Models
 
@@ -129,24 +88,15 @@ The application uses two datasets:
 
 2. **Feature Extraction**
    - TF-IDF Vectorization
-   - Max features: 2,000
-   - Min document frequency: 2
-   - Max document frequency: 95%
+   - Max features: 5,000
 
-3. **Models Used**
-   - **Logistic Regression**: Linear classification with L2 regularization
-   - **Decision Tree**: Rule-based classification with max depth 10
-   - **Gradient Boosting**: Ensemble method with 50 estimators
-   - **Random Forest**: Ensemble of 50 decision trees
+3. **Models Used** (scikit-learn defaults, `random_state=42`)
+   - **Logistic Regression**
+   - **Decision Tree**
+   - **Gradient Boosting**
+   - **Random Forest**
 
-### Performance Metrics
-
-| Model | Accuracy | Training Time |
-|-------|----------|---------------|
-| Logistic Regression | ~94% | Fast |
-| Decision Tree | ~92% | Fast |
-| Gradient Boosting | ~95% | Medium |
-| Random Forest | ~94% | Medium |
+The app trains on a 75/25 split of the data and shows each model's test accuracy; see [Model Performance](#-model-performance) for the notebook's numbers and what they can and can't tell you.
 
 ## 🔧 Configuration
 
@@ -177,12 +127,13 @@ You can set these environment variables:
 ```
 fake-news-detection/
 │
-├── app.py                 # Main Streamlit application
-├── requirements.txt       # Python dependencies
-├── Fake.csv              # Fake news dataset
-├── True.csv              # Real news dataset
-├── fake-news-detection.ipynb  # Jupyter notebook (development)
-└── README.md             # This file
+├── streamlit_app.py           # The Streamlit app
+├── fake-news-detection.ipynb  # Notebook where the models were first trained and compared
+├── requirements.txt           # Python dependencies
+├── Fake.csv / True.csv        # Datasets
+├── manual_testing.csv         # Held-out rows for trying the app by hand
+├── error_checker.py, quick_fix.py  # Helper scripts
+└── README.md
 ```
 
 ## 🔧 Technical Details
@@ -203,7 +154,6 @@ fake-news-detection/
 
 ### Features
 - **TF-IDF Vectorization**: Converts text to numerical features
-- **Cross-validation**: Ensures model reliability
 - **Confidence Scoring**: Provides prediction certainty
 - **Consensus Voting**: Combines multiple model predictions
 
@@ -216,10 +166,16 @@ fake-news-detection/
 
 ## 📊 Model Performance
 
-The system displays real-time accuracy metrics for each model, typically achieving:
-- Overall accuracy: 85-95%
-- Precision: High for both fake and real news detection
-- Recall: Balanced across both classes
+Test accuracy from the notebook (75/25 split, 11,220 test articles):
+
+| Model | Accuracy |
+|---|---|
+| Logistic Regression | 98.5% |
+| Decision Tree | 99.7% |
+| Gradient Boosting | 99.7% |
+| Random Forest | 98.8% |
+
+**Read these numbers with care.** 21,234 of the 21,417 real articles start with a Reuters dateline ("WASHINGTON (Reuters) -"), against 3 of the 23,481 fake ones, so the models can score well by spotting the source style rather than judging the content. Expect lower accuracy on news from other outlets.
 
 ## ⚠️ Important Notes
 
@@ -235,10 +191,6 @@ The system displays real-time accuracy metrics for each model, typically achievi
 3. Make your changes
 4. Test thoroughly
 5. Submit a pull request
-
-## 📝 License
-
-This project is open source and available under the MIT License.
 
 ## 🆘 Support
 
